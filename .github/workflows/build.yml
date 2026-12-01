@@ -19,7 +19,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          brew install xcbeautify ldid-procursus p7zip make
+          brew install ldid-procursus p7zip make
 
       - name: Checkout roothide/theos
         uses: actions/checkout@v4
@@ -39,16 +39,10 @@ jobs:
 
       - name: Setup Xcode
         run: |
-          ls -d /Applications/Xcode*.app
-          if [ -d "/Applications/Xcode_16.2.app" ]; then
-            sudo xcode-select --switch /Applications/Xcode_16.2.app
-          else
-            X16=$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -n1)
-            if [ -n "$X16" ]; then
-              sudo xcode-select --switch "$X16"
-            fi
-          fi
+          sudo xcode-select --switch /Applications/Xcode_16.4.app
+          sudo xcodebuild -runFirstLaunch
           xcodebuild -version
+          xcodebuild -showsdks
 
       - name: Build TrollStore TIPA
         run: |
